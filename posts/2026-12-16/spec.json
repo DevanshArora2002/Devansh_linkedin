@@ -1,0 +1,16 @@
+{
+  "title": "VOLATILITY MODELS",
+  "tag": "DAY-1",
+  "author": "By Devansh Arora",
+  "banner": "GARCH (1,1)",
+  "blocks": [
+    {"type": "heading", "text": "Volatility clustering :-"},
+    {"type": "text", "text": "Big moves tend to follow big moves, calm follows calm. Returns look random, but their size is predictable."},
+    {"type": "def", "label": "DEFINITION", "text": "Today's variance = long-run level + yesterday's shock + yesterday's variance."},
+    {"type": "formula", "text": "σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁"},
+    {"type": "arrow", "text": "α = reaction to news (how spiky vol is)"},
+    {"type": "arrow", "text": "β = persistence (how slowly shocks fade)"},
+    {"type": "arrow", "text": "α + β < 1 ⇒ variance mean-reverts to ω / (1 − α − β)"},
+    {"type": "box", "text": "Equities: α + β ≈ 0.98, so a shock takes weeks to fade. That is why risk limits set from last month's vol can be badly wrong today."}
+  ]
+}
