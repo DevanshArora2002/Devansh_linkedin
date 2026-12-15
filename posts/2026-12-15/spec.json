@@ -1,0 +1,18 @@
+{
+  "title": "VOLATILITY MODELS",
+  "tag": "DAY-1",
+  "author": "By Devansh Arora",
+  "banner": "A Field Guide",
+  "blocks": [
+    {"type": "heading", "text": "From past returns :-"},
+    {"type": "arrow", "text": "Historical vol: stdev of last N returns × √252. Every day in the window counts equally."},
+    {"type": "formula", "text": "EWMA: σ²ₜ = λ·σ²ₜ₋₁ + (1 − λ)·r²ₜ₋₁ ,  λ = 0.94"},
+    {"type": "arrow", "text": "GARCH: EWMA + a long-run level, so vol mean-reverts."},
+    {"type": "arrow", "text": "GJR / EGARCH: bad news lifts vol more than good news (leverage effect)."},
+    {"type": "heading", "text": "From option prices :-"},
+    {"type": "arrow", "text": "Implied vol: the σ that makes Black-Scholes match the market price."},
+    {"type": "arrow", "text": "Local vol (Dupire): σ(S, t) fitted to the whole implied vol surface."},
+    {"type": "formula", "text": "Heston: dvₜ = κ(θ − vₜ)dt + ξ√vₜ dWₜ"},
+    {"type": "box", "text": "Risk & forecasting → EWMA / GARCH.  Pricing & hedging → implied, local or stochastic vol."}
+  ]
+}
