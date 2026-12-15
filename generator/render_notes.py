@@ -15,9 +15,13 @@ Spec format:
     {"type": "def",     "label": "DEFINITION", "text": "..."},  # yellow label
     {"type": "arrow",   "text": "bullet with an arrow"},
     {"type": "formula", "text": "σ²(t) = ω + α·ε²(t-1) + β·σ²(t-1)"},  # centred, blue
-    {"type": "box",     "text": "key takeaway"}            # pink hand-drawn box
+    {"type": "box",     "text": "key takeaway"},           # pink hand-drawn box
+    {"type": "refs",    "items": ["Bollerslev, T. (1986). Generalized ARCH. J. Econometrics 31(3)."]}
   ]
 }
+
+Multi-page: {"pages": [spec1, spec2]} renders out-1.png, out-2.png
+(the out path's stem gets -1, -2 appended).
 """
 import json
 import math
@@ -272,6 +276,17 @@ def _render(spec, rng, body_size):
                 y += lh
             wobbly_rect(d, (left + 10 * S, top, right - 10 * S, y + 10 * S), PINK, 4 * S, rng)
             y += lh * 0.7
+        elif t == "refs":
+            rh = chain("Kalam-Bold.ttf", int(bsz * 0.9))
+            draw_line_text(d, left, y, "References", rh, PURPLE, rng)
+            y += lh * 0.9
+            rfc = chain("Kalam-Regular.ttf", int(bsz * 0.72))
+            rlh = bsz * 0.72 * 1.45
+            for i, ref in enumerate(blk["items"], 1):
+                for j, line in enumerate(wrap(f"[{i}] {ref}", rfc, right - left - 30 * S)):
+                    draw_line_text(d, left + (0 if j == 0 else 40 * S), y, line, rfc, (90, 90, 100), rng)
+                    y += rlh
+            y += lh * 0.2
         else:  # text
             for line in wrap(blk["text"], body, right - left - indent * 0.4):
                 draw_line_text(d, left + indent * 0.4, y, line, body, INK, rng)
@@ -291,4 +306,10 @@ def _render(spec, rng, body_size):
 if __name__ == "__main__":
     with open(sys.argv[1]) as f:
         spec = json.load(f)
-    print(render(spec, sys.argv[2]))
+    out = sys.argv[2]
+    if "pages" in spec:
+        stem, ext = os.path.splitext(out)
+        for i, page in enumerate(spec["pages"], 1):
+            print(render(page, f"{stem}-{i}{ext}"))
+    else:
+        print(render(spec, out))

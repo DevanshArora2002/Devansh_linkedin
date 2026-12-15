@@ -1,30 +1,28 @@
-# Daily LinkedIn post: playbook
+# Weekly LinkedIn deep dive: playbook
 
-Each daily run follows these steps exactly. A post goes out at **08:00 UTC** every day on the Buffer LinkedIn channel "Devansh Arora".
+One post a week, in a **series** that explores one topic in depth (current series: `series/01-volatility-models.md`). Every post cites real, verified papers. **Nothing is published or scheduled without Devansh's explicit approval in chat.**
 
 ## Fixed IDs
-- Buffer organization: `6b212e21975068a12af1b64d` ("My organization", account timezone Asia/Kolkata, so 08:00 UTC = 13:30 +05:30)
-- Buffer LinkedIn channel: `6b212e89b77058c040d0088a`
+- Buffer organization: `6b212e21975068a12af1b64d` ("My organization", timezone Asia/Kolkata)
+- Buffer LinkedIn channel: `6b212e89b77058c040d0088a` ("Devansh Arora")
+- Post time: 08:00 UTC = 13:30 +05:30
 
-## Topics (rotate; never repeat a sub-topic already in `posts/log.md`)
-1. Machine Learning and Financial Markets
-2. Derivative Pricing
-3. Asset Pricing
-4. Quant Investing
-5. Risk Management and Volatility Models
+## Part A: weekly draft run (Sunday)
+1. Read `posts/log.md` and the current series file. The next episode is the first one not marked posted or scheduled. If a draft from an earlier week is still "awaiting approval", do not draft a new one: remind Devansh of the pending draft (resend its text and images) and stop.
+2. **Pick the post day at random** among Tuesday to Saturday of the coming week (use `python3 -c "import random; print(random.choice([...]))"`). Post date `D`, time 08:00 UTC.
+3. **Research and verify citations.** For each paper you will cite, run a web search and confirm authors, year, exact title, journal, volume, issue, pages and DOI from the publisher/DOI/JSTOR/SSRN page. Record the source URL for each in `posts/D/citations.md`. Cite 2 to 4 papers. Any reference you cannot verify is dropped, never guessed.
+4. **Write the content in depth.** This is a deep dive, not an overview:
+   - Show the key derivation step by step (each step on its own line), and state assumptions.
+   - Give intuition and one concrete practical implication (risk, pricing, or trading).
+   - Every formula and number must be correct and standard. Re-derive every result yourself and check numbers with a quick Python calculation.
+   - Link back to last week's episode in one line, and tease next week's in one line.
+5. **Notes images**: `posts/D/spec.json` with `{"pages": [page1, page2]}` (two pages; one is fine for a light episode). Title in the cloud = series name in caps; `tag` = `WEEK-N` (N = row count of the log + 1); `banner` = episode title. Page 1: concept + intuition. Page 2: the derivation + a closing box + a `refs` block with the verified short citations. Render with `python3 generator/render_notes.py posts/D/spec.json posts/D/notes.png` (produces `notes-1.png`, `notes-2.png`), then **open each PNG** and check: no text past the footer line, title inside the cloud, no overlaps. Fix and re-render as needed.
+6. **Post text** `posts/D/post.md`: 250 to 400 words. Hook line; the idea; the derivation in brief (key equations); the practical implication; a "References" section listing the verified papers (Author (Year). Title. Journal.); a question to readers; 4 to 6 hashtags ending with `#QuantNotes`. No invented statistics.
+7. **Save to Buffer as a DRAFT only**: copy the PNGs to `/mnt/user-data/outputs/`, upload each with `upload_client_file`, then `create_post` (or `edit_post` when the series file says to rework an existing draft) with `saveToDraft: true`, `schedulingType: automatic`, both images with alt text. Never use `shareNow`, `customScheduled` or `addToQueue` in this part.
+8. Append to `posts/log.md`: `| D | series | episode | buffer post id | awaiting approval |`. Commit and push to `main`.
+9. **Ask for approval**: with SendUserMessage send the full post text, the proposed post date, and the verified references with their source links; send the images with SendUserFile. End by asking: approve as is, request changes, or pick another day. Then stop.
 
-Pick the topic that has gone longest without a post (see the log), then a specific, concrete sub-topic within it (one model, result, or idea, e.g. "Black-Scholes delta hedging P&L", "Fama-French 5-factor", "purged k-fold CV for financial ML").
-
-## Steps
-1. Today's date (UTC) is `D`. If `posts/D/` already exists and `posts/log.md` lists `D` as scheduled, stop: nothing to do.
-2. Write `posts/D/spec.json` for the handwritten notes image (format in the docstring of `generator/render_notes.py`):
-   - `title`: short topic name in CAPS (fits in the cloud, max ~22 chars)
-   - `tag`: `DAY-N` where N = number of entries in the log + 1
-   - `author`: `By Devansh Arora`
-   - `banner`: the sub-topic
-   - 6 to 9 blocks mixing heading, text, def, formula, arrow, and one closing box. Keep every math claim correct. Greek letters and sub/superscripts are fine.
-3. Render: `python3 generator/render_notes.py posts/D/spec.json posts/D/notes.png`, then **look at the PNG**. Text must not overflow the footer line, the title must sit inside the cloud, nothing overlapping. Fix the spec and re-render if needed.
-4. Write `posts/D/post.md`: the LinkedIn text, 180 to 300 words. A hook first line, plain explanation, the key formula or result, one practical implication, a question to the reader, 4 to 6 hashtags ending with `#QuantNotes`. No hype, no emojis spam, no invented statistics: every number must be standard and checkable.
-5. Upload the PNG to Buffer (`upload_client_file`, from a copy in `/mnt/user-data/outputs/`), then `create_post` on the channel above with `schedulingType: automatic`, `mode: customScheduled`, `dueAt: <D>T13:30:00+05:30`, the post text, and the image with alt text. If the run is already past 08:00 UTC, use `mode: shareNow` instead.
-6. Append a line to `posts/log.md`: `| D | topic | sub-topic | buffer post id |`.
-7. Commit `posts/D/` and the log, push to `main`.
+## Part B: when Devansh replies (in that run's conversation or any other chat)
+- **Approve**: `edit_post` on the draft with `mode: customScheduled`, `dueAt: <D>T13:30:00+05:30`, `saveToDraft: false`. If D is now in the past or within 2 hours, ask which day instead. Update the log status to `scheduled`, commit, push, and confirm the date and time.
+- **Changes requested**: apply them, re-render, re-upload, update the draft, update the repo, and ask again. Never schedule edited content without a fresh approval.
+- **Reject / skip**: leave it as a Buffer draft, mark the log `skipped`; that episode is drafted again next week.
