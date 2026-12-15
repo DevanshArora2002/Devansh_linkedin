@@ -7,9 +7,9 @@ One post a week, in a **series** that explores one topic in depth (current serie
 - Buffer LinkedIn channel: `6b212e89b77058c040d0088a` ("Devansh Arora")
 - Post time: 08:00 UTC = 13:30 +05:30
 
-## Part A: weekly draft run (Sunday)
+## Part A: weekly draft run (Saturday)
 1. Read `posts/log.md` and the current series file. The next episode is the first one not marked posted or scheduled. If a draft from an earlier week is still "awaiting approval", do not draft a new one: remind Devansh of the pending draft (resend its text and images) and stop.
-2. **Pick the post day at random** among Tuesday to Saturday of the coming week (use `python3 -c "import random; print(random.choice([...]))"`). Post date `D`, time 08:00 UTC.
+2. **Pick the post day at random** among the weekdays (Monday to Friday) of the coming week, never a weekend (use `python3 -c "import random; print(random.choice([...]))"`). Post date `D`, time 08:00 UTC.
 3. **Research and verify citations.** For each paper you will cite, run a web search and confirm authors, year, exact title, journal, volume, issue, pages and DOI from the publisher/DOI/JSTOR/SSRN page. Record the source URL for each in `posts/D/citations.md`. Cite 2 to 4 papers. Any reference you cannot verify is dropped, never guessed.
 4. **Write the content in depth.** This is a deep dive, not an overview:
    - Show the key derivation step by step (each step on its own line), and state assumptions.
