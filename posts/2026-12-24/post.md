@@ -1,6 +1,6 @@
 Markets have memory. Not for direction, but for size.
 
-Volatility Models, Week 2: GARCH(1,1), head to toe. Last week mapped the zoo; this week we take apart the model everything else is benchmarked against. Swipe for a 4-page cheat sheet.
+Volatility Models, Week 2: GARCH(1,1), head to toe. Last week mapped the zoo; this week we take apart the model everything else is benchmarked against. One-page cheat sheet attached: save it for later.
 
 ① The model
 rₜ = μ + εₜ, εₜ = σₜzₜ, zₜ i.i.d. (0,1).

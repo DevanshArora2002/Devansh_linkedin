@@ -162,6 +162,7 @@ def render(spec, out_path, seed=None):
             break
         body_size -= 2
         rng = random.Random(seed if seed is not None else spec.get("title", ""))
+    print(f"body_size={body_size}", file=sys.stderr)
     img = img.resize((W // S, H // S), Image.LANCZOS)
     img.save(out_path)
     return out_path
@@ -172,23 +173,24 @@ def _render(spec, rng, body_size):
     d = ImageDraw.Draw(img)
 
     # ---------- header: cloud title ----------
+    compact = spec.get("compact", False)
     title = spec["title"]
-    tsize = 64 * S
+    tsize = (50 if compact else 64) * S
     tfc = chain("Kalam-Regular.ttf", tsize)
     while tfc.width(title) > W * 0.62 and tsize > 36 * S:
         tsize -= 4 * S
         tfc = chain("Kalam-Regular.ttf", tsize)
     tw = tfc.width(title)
-    cx, cy = W * 0.46, 150 * S
-    cloud(img, cx, cy, tw / 2 + 40 * S, 70 * S, PURPLE, rng)
+    cx, cy = W * 0.46, (95 if compact else 150) * S
+    cloud(img, cx, cy, tw / 2 + 40 * S, (52 if compact else 70) * S, PURPLE, rng)
     d = ImageDraw.Draw(img)
     draw_line_text(d, cx - tw / 2, cy - tsize * 0.62, title, tfc, PURPLE, rng)
 
     # tag oval
     if spec.get("tag"):
-        gfc = chain("Kalam-Regular.ttf", 46 * S)
+        gfc = chain("Kalam-Regular.ttf", (38 if compact else 46) * S)
         gw = gfc.width(spec["tag"])
-        ox, oy = W - MARGIN - gw / 2 - 20 * S, 255 * S
+        ox, oy = W - MARGIN - gw / 2 - 20 * S, (190 if compact else 255) * S
         for k in range(2):
             j = rng.uniform(-3, 3) * S
             d.ellipse((ox - gw / 2 - 45 * S + j, oy - 42 * S, ox + gw / 2 + 45 * S, oy + 40 * S + j),
@@ -196,13 +198,14 @@ def _render(spec, rng, body_size):
         draw_line_text(d, ox - gw / 2, oy - 34 * S, spec["tag"], gfc, PINK, rng)
 
     # author
-    y = 330 * S
-    afc = chain("Kalam-Regular.ttf", 44 * S)
+    y = (180 if compact else 330) * S
+    afc = chain("Kalam-Regular.ttf", (36 if compact else 44) * S)
     author = "- " + spec.get("author", "By Devansh Arora")
     ax = MARGIN
     end = draw_line_text(d, ax, y, author, afc, PINK, rng)
-    wobbly_line(d, ax + afc.width("- "), y + 62 * S, end - 10 * S, y + 62 * S, PINK, 3 * S, rng)
-    y += 120 * S
+    uy = (52 if compact else 62) * S
+    wobbly_line(d, ax + afc.width("- "), y + uy, end - 10 * S, y + uy, PINK, 3 * S, rng)
+    y += (85 if compact else 120) * S
 
     # banner (highlighted, boxed)
     if spec.get("banner"):
@@ -217,7 +220,7 @@ def _render(spec, rng, body_size):
         d = ImageDraw.Draw(img)
         d.rectangle((bx - 34 * S, y - 4 * S, bx + bw + 34 * S, y + 80 * S), outline=PURPLE, width=4 * S)
         draw_line_text(d, bx, y + 2 * S, spec["banner"], bfc, PURPLE, rng)
-        y += 140 * S
+        y += (115 if compact else 140) * S
 
     # ---------- body ----------
     bsz = body_size * S
