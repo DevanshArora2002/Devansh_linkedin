@@ -1,6 +1,6 @@
 # Series 1: Volatility Models (deep dive)
 
-One post per week, each going one level deeper than the last. Each episode covers ONE topic head to toe, and its notes double as a reusable cheat sheet (up to 4 pages). Week 1 (2026-12-15, "A Field Guide") was the overview. Work through the episodes in order; mark each one done in `posts/log.md`. When the last episode is posted, propose the next series to Devansh in the approval message (do not start it until he picks one).
+One post per week, each going one level deeper than the last. Each episode covers ONE topic head to toe, and its notes are ONE single-page cheat sheet (render with "compact": true). Week 1 (2026-12-15, "A Field Guide") was the overview. Work through the episodes in order; mark each one done in `posts/log.md`. When the last episode is posted, propose the next series to Devansh in the approval message (do not start it until he picks one).
 
 Candidate papers are starting points only. **Every citation must be verified with a web search before use** (authors, year, exact title, journal, volume, pages, DOI) against the publisher, DOI, JSTOR, SSRN or the authors' page. Drop any you cannot verify.
 
