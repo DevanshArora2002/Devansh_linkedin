@@ -1,112 +1,77 @@
 {
  "pages": [
   {
-   "title": "VOLATILITY MODELS",
-   "tag": "WEEK-2",
-   "author": "By Devansh Arora",
-   "banner": "From ARCH to GARCH (1,1)",
+   "title": "VOLATILITY MODELS", "tag": "WEEK-2", "author": "By Devansh Arora",
+   "banner": "GARCH(1,1) cheat sheet ① The model",
    "blocks": [
-    {
-     "type": "heading",
-     "text": "Volatility clustering :-"
-    },
-    {
-     "type": "text",
-     "text": "Returns are close to unpredictable, but their size is not. Large changes tend to follow large changes, calm follows calm (Mandelbrot, 1963)."
-    },
-    {
-     "type": "def",
-     "label": "SETUP",
-     "text": "rₜ = μ + εₜ ,  εₜ = σₜ·zₜ ,  zₜ i.i.d. with mean 0, variance 1."
-    },
-    {
-     "type": "heading",
-     "text": "ARCH(q) — Engle (1982) :-"
-    },
-    {
-     "type": "formula",
-     "text": "σ²ₜ = ω + α₁ε²ₜ₋₁ + … + αq·ε²ₜ₋q"
-    },
-    {
-     "type": "arrow",
-     "text": "Real data needs many lags q → many parameters."
-    },
-    {
-     "type": "heading",
-     "text": "GARCH(1,1) — Bollerslev (1986) :-"
-    },
-    {
-     "type": "formula",
-     "text": "σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁"
-    },
-    {
-     "type": "arrow",
-     "text": "α = reaction to yesterday's shock"
-    },
-    {
-     "type": "arrow",
-     "text": "β = carry-over of yesterday's variance"
-    },
-    {
-     "type": "box",
-     "text": "One extra term (β·σ²ₜ₋₁) replaces a long list of ARCH lags. Constraints: ω > 0, α, β ≥ 0."
-    }
+    {"type": "heading", "text": "Stylised facts it targets :-"},
+    {"type": "arrow", "text": "Volatility clustering: big moves follow big moves."},
+    {"type": "arrow", "text": "Fat tails: kurtosis of returns > 3."},
+    {"type": "arrow", "text": "Persistence: shocks to vol fade slowly."},
+    {"type": "def", "label": "SETUP", "text": "rₜ = μ + εₜ ,  εₜ = σₜ·zₜ ,  zₜ i.i.d., mean 0, variance 1."},
+    {"type": "heading", "text": "ARCH(q), Engle (1982) :-"},
+    {"type": "formula", "text": "σ²ₜ = ω + α₁ε²ₜ₋₁ + … + αq·ε²ₜ₋q"},
+    {"type": "heading", "text": "GARCH(1,1), Bollerslev (1986) :-"},
+    {"type": "formula", "text": "σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁"},
+    {"type": "arrow", "text": "ω > 0, α ≥ 0, β ≥ 0 keep σ²ₜ positive."},
+    {"type": "arrow", "text": "α = reaction to news, β = memory, α+β = persistence."},
+    {"type": "arrow", "text": "Back-substitute: σ²ₜ = ω/(1−β) + α·Σⱼ βʲ⁻¹·ε²ₜ₋ⱼ, i.e. ARCH(∞) with geometric weights."},
+    {"type": "box", "text": "3 parameters replace a long list of ARCH lags."}
    ]
   },
   {
-   "title": "VOLATILITY MODELS",
-   "tag": "WEEK-2",
-   "author": "By Devansh Arora",
-   "banner": "GARCH (1,1): the derivation",
+   "title": "VOLATILITY MODELS", "tag": "WEEK-2", "author": "By Devansh Arora",
+   "banner": "② Properties (derived)",
    "blocks": [
-    {
-     "type": "arrow",
-     "text": "① Substitute back: σ²ₜ = ω/(1−β) + α·Σⱼ βʲ⁻¹·ε²ₜ₋ⱼ  →  ARCH(∞), geometric weights."
-    },
-    {
-     "type": "arrow",
-     "text": "② Let V = E[σ²ₜ] (long-run variance). E[ε²ₜ] = E[σ²ₜ]·E[z²ₜ] = V, since zₜ is independent of the past."
-    },
-    {
-     "type": "formula",
-     "text": "V = ω + α·V + β·V"
-    },
-    {
-     "type": "arrow",
-     "text": "③ Solve:"
-    },
-    {
-     "type": "formula",
-     "text": "V = ω / (1 − α − β) ,  needs α + β < 1"
-    },
-    {
-     "type": "arrow",
-     "text": "④ Using ω = V(1 − α − β):"
-    },
-    {
-     "type": "formula",
-     "text": "Eₜ[σ²ₜ₊ₖ] − V = (α+β)ᵏ⁻¹·(σ²ₜ₊₁ − V)"
-    },
-    {
-     "type": "formula",
-     "text": "half-life = ln 0.5 / ln(α + β)"
-    },
-    {
-     "type": "arrow",
-     "text": "e.g. α = 0.08, β = 0.90, long-run vol 20%: a shock to 40% vol is still ≈ 32% after 35 trading days."
-    },
-    {
-     "type": "box",
-     "text": "α+β = 0.98 → half-life ≈ 34 days. EWMA (λ = 0.94) is GARCH with ω = 0, α+β = 1: no mean reversion."
-    },
-    {
-     "type": "refs",
-     "items": [
-      "Mandelbrot, B. (1963). The Variation of Certain Speculative Prices. J. Business 36(4), 394–419.",
+    {"type": "heading", "text": "Long-run variance :-"},
+    {"type": "arrow", "text": "Let V = E[σ²ₜ]. zₜ is independent of the past, so E[ε²ₜ] = E[σ²ₜ]·E[z²ₜ] = V."},
+    {"type": "formula", "text": "V = ω + αV + βV  ⇒  V = ω/(1−α−β)"},
+    {"type": "arrow", "text": "Covariance stationary iff α + β < 1."},
+    {"type": "heading", "text": "ε² is an ARMA(1,1) :-"},
+    {"type": "arrow", "text": "Put νₜ = ε²ₜ − σ²ₜ (mean 0, uncorrelated):"},
+    {"type": "formula", "text": "ε²ₜ = ω + (α+β)ε²ₜ₋₁ + νₜ − βνₜ₋₁"},
+    {"type": "formula", "text": "ρ₁ = α(1−αβ−β²)/(1−2αβ−β²) ,  ρₖ = ρ₁(α+β)ᵏ⁻¹"},
+    {"type": "heading", "text": "Fat tails even with normal zₜ :-"},
+    {"type": "formula", "text": "K = 3(1−(α+β)²) / (1−(α+β)²−2α²) > 3"},
+    {"type": "arrow", "text": "Needs (α+β)² + 2α² < 1 for a finite 4th moment."},
+    {"type": "box", "text": "α=0.08, β=0.90: K ≈ 4.4, ρ₁ ≈ 0.21, decaying by 0.98 per lag."}
+   ]
+  },
+  {
+   "title": "VOLATILITY MODELS", "tag": "WEEK-2", "author": "By Devansh Arora",
+   "banner": "③ Estimation & forecasting",
+   "blocks": [
+    {"type": "heading", "text": "Gaussian log-likelihood :-"},
+    {"type": "formula", "text": "log L(θ) = −½ Σₜ [ ln 2π + ln σ²ₜ + ε²ₜ/σ²ₜ ]"},
+    {"type": "arrow", "text": "Run the recursion from σ²₁ = sample variance, maximise numerically."},
+    {"type": "arrow", "text": "QMLE: still consistent if zₜ is not normal; use robust (sandwich) s.e. (Bollerslev & Wooldridge, 1992)."},
+    {"type": "arrow", "text": "Variance targeting: fix ω = V·(1−α−β) with V = sample variance; fit only α, β."},
+    {"type": "heading", "text": "k-step forecast :-"},
+    {"type": "formula", "text": "Eₜ[σ²ₜ₊ₖ] = V + (α+β)ᵏ⁻¹(σ²ₜ₊₁ − V)"},
+    {"type": "formula", "text": "half-life = ln 0.5 / ln(α+β)"},
+    {"type": "heading", "text": "Vol term structure (avg over T days) :-"},
+    {"type": "formula", "text": "σ²avg(T) = V + (σ²ₜ₊₁ − V)·(1−(α+β)ᵀ) / (T(1−α−β))"},
+    {"type": "box", "text": "α+β = 0.98, long-run vol 20%, next-day vol 40%: 1M ≈ 37%, 3M ≈ 33%, 1Y ≈ 25%. Half-life ≈ 34 days."}
+   ]
+  },
+  {
+   "title": "VOLATILITY MODELS", "tag": "WEEK-2", "author": "By Devansh Arora",
+   "banner": "④ In practice",
+   "blocks": [
+    {"type": "arrow", "text": "Daily equity fits: α small, β large, α+β close to 1."},
+    {"type": "arrow", "text": "Risk: σ√T VaR overstates risk when vol is high, understates it when low. Use σavg(T) from ③."},
+    {"type": "arrow", "text": "EWMA (λ = 0.94) = GARCH with ω = 0, α = 0.06, β = 0.94. α+β = 1: no mean reversion, flat forecast."},
+    {"type": "arrow", "text": "Benchmark: hard to beat on FX, beaten by leverage models on IBM (Hansen & Lunde, 2005)."},
+    {"type": "heading", "text": "Limits :-"},
+    {"type": "arrow", "text": "Symmetric: ±shocks act the same (next: GJR, EGARCH)."},
+    {"type": "arrow", "text": "Normal zₜ under-fits tails: try Student-t."},
+    {"type": "box", "text": "Checklist: ω>0, α,β≥0, α+β<1; robust s.e.; check half-life is sensible; use the term-structure formula, not √T."},
+    {"type": "refs", "items": [
       "Engle, R. F. (1982). Autoregressive Conditional Heteroscedasticity ... UK Inflation. Econometrica 50(4), 987–1008.",
-      "Bollerslev, T. (1986). Generalized Autoregressive Conditional Heteroskedasticity. J. Econometrics 31(3), 307–327."
-     ]
-    }
+      "Bollerslev, T. (1986). Generalized Autoregressive Conditional Heteroskedasticity. J. Econometrics 31(3), 307–327.",
+      "Bollerslev, T. & Wooldridge, J. M. (1992). Quasi-Maximum Likelihood Estimation ... Time-Varying Covariances. Econometric Reviews 11(2), 143–172.",
+      "Hansen, P. R. & Lunde, A. (2005). A Forecast Comparison of Volatility Models: Does Anything Beat a GARCH(1,1)? J. Applied Econometrics 20(7), 873–889."
+    ]}
    ]
   }
  ]

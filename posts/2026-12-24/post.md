@@ -1,32 +1,36 @@
 Markets have memory. Not for direction, but for size.
 
-Volatility Models, Week 2: From ARCH to GARCH(1,1). Last week's field guide mapped the whole zoo; this week we open up the model everything else gets benchmarked against.
+Volatility Models, Week 2: GARCH(1,1), head to toe. Last week mapped the zoo; this week we take apart the model everything else is benchmarked against. Swipe for a 4-page cheat sheet.
 
-Mandelbrot (1963) saw it in cotton prices: large changes tend to be followed by large changes. Engle (1982) turned that into a model. Write rₜ = μ + εₜ, εₜ = σₜ·zₜ, with zₜ i.i.d., mean 0, variance 1, and let variance depend on past squared shocks:
+① The model
+rₜ = μ + εₜ, εₜ = σₜzₜ, zₜ i.i.d. (0,1).
+Engle (1982), ARCH(q): σ²ₜ = ω + Σ αᵢε²ₜ₋ᵢ
+Bollerslev (1986), GARCH(1,1): σ²ₜ = ω + αε²ₜ₋₁ + βσ²ₜ₋₁
+Back-substitute: an ARCH(∞) with geometric weights, from 3 parameters.
 
-ARCH(q): σ²ₜ = ω + α₁ε²ₜ₋₁ + … + α_q·ε²ₜ₋q
+② Properties, derived
+1. V = E[σ²ₜ] = E[ε²ₜ], so V = ω + αV + βV ⇒ V = ω/(1−α−β). Needs α+β < 1.
+2. With νₜ = ε²ₜ − σ²ₜ: ε²ₜ = ω + (α+β)ε²ₜ₋₁ + νₜ − βνₜ₋₁. Squared returns are ARMA(1,1), autocorrelation decays at rate α+β. That is volatility clustering.
+3. Even with normal zₜ, kurtosis = 3(1−(α+β)²)/(1−(α+β)²−2α²) > 3. Fat tails come for free.
 
-Real data needs many lags. Bollerslev (1986) added one term:
+③ Estimation & forecasting
+Maximise log L = −½ Σ [ln 2π + ln σ²ₜ + ε²ₜ/σ²ₜ]. If zₜ isn't normal, the estimates stay consistent as QMLE; use robust standard errors (Bollerslev & Wooldridge, 1992).
+Forecast: Eₜ[σ²ₜ₊ₖ] = V + (α+β)ᵏ⁻¹(σ²ₜ₊₁ − V). Half-life = ln 0.5 / ln(α+β).
 
-GARCH(1,1): σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁
+④ Why it matters
+α = 0.08, β = 0.90, long-run vol 20%, vol today at 40%. Half-life ≈ 34 trading days. Average vol over the horizon: 1M ≈ 37%, 3M ≈ 33%, 1Y ≈ 25%.
+So σ√T overstates multi-period risk in a vol spike and understates it in a calm. Price and limit off the GARCH term structure.
+RiskMetrics EWMA (λ = 0.94) is GARCH with ω = 0, α+β = 1: no mean reversion, flat forecast at every horizon.
+As a benchmark it is tough: comparing 330 models, Hansen & Lunde (2005) found no evidence anything beats it on DM-$ FX, while leverage models clearly beat it on IBM. Its blind spot: good and bad news move vol equally.
 
-The derivation, step by step:
-1. Substitute back: σ²ₜ = ω/(1−β) + α·Σⱼ βʲ⁻¹·ε²ₜ₋ⱼ. An ARCH(∞) with geometric weights, from three parameters.
-2. Let V = E[σ²ₜ]. Because zₜ is independent of the past, E[ε²ₜ] = E[σ²ₜ]·E[z²ₜ] = V. So V = ω + α·V + β·V.
-3. Solve: V = ω / (1 − α − β). Finite and positive only if α + β < 1.
-4. Substitute ω = V(1 − α − β): Eₜ[σ²ₜ₊ₖ] − V = (α+β)ᵏ⁻¹·(σ²ₜ₊₁ − V). Shocks decay geometrically, with half-life ln 0.5 / ln(α+β).
-
-Why it matters for risk: daily equity fits commonly land with α + β close to 1. At 0.98 the half-life is about 34 trading days. With α = 0.08, β = 0.90 and 20% long-run vol, a shock to 40% vol is still around 32% after 35 trading days. A VaR limit that snaps back to "normal" after a quiet fortnight is undersized.
-
-And the RiskMetrics EWMA with λ = 0.94 is GARCH with ω = 0, α = 0.06, β = 0.94. Since α + β = 1, it never mean-reverts: its forecast stays flat at today's level at every horizon.
-
-Next week: estimating GARCH by maximum likelihood, and forecasting the vol term structure.
+Next week: asymmetry. The leverage effect, GJR-GARCH and EGARCH.
 
 References
-Mandelbrot, B. (1963). The Variation of Certain Speculative Prices. Journal of Business, 36(4), 394–419.
-Engle, R. F. (1982). Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation. Econometrica, 50(4), 987–1008.
-Bollerslev, T. (1986). Generalized Autoregressive Conditional Heteroskedasticity. Journal of Econometrics, 31(3), 307–327.
+Engle, R. F. (1982). Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation. Econometrica.
+Bollerslev, T. (1986). Generalized Autoregressive Conditional Heteroskedasticity. Journal of Econometrics.
+Bollerslev, T. & Wooldridge, J. M. (1992). Quasi-Maximum Likelihood Estimation and Inference in Dynamic Models with Time-Varying Covariances. Econometric Reviews.
+Hansen, P. R. & Lunde, A. (2005). A Forecast Comparison of Volatility Models: Does Anything Beat a GARCH(1,1)? Journal of Applied Econometrics.
 
-What α + β do you get on your book, and do you trust it?
+What α+β do you get on your book, and do you trust it?
 
 #QuantFinance #Volatility #GARCH #RiskManagement #Econometrics #QuantNotes
