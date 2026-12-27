@@ -1,0 +1,78 @@
+{
+ "pages": [
+  {
+   "title": "VOLATILITY MODELS",
+   "tag": "WEEK-3",
+   "author": "By Devansh Arora",
+   "banner": "Asymmetry: the leverage effect",
+   "compact": true,
+   "body_size": 30,
+   "blocks": [
+    {
+     "type": "heading",
+     "text": "① GJR-GARCH [2]: bad news gets extra weight :-"
+    },
+    {
+     "type": "formula",
+     "text": "σ²ₜ = ω + (α + γIₜ₋₁)ε²ₜ₋₁ + βσ²ₜ₋₁ ,  Iₜ₋₁ = 1 if εₜ₋₁ < 0"
+    },
+    {
+     "type": "arrow",
+     "text": "Rise: slope α.  Fall: slope α+γ.  Leverage ⇔ γ > 0  (GARCH: γ = 0)."
+    },
+    {
+     "type": "heading",
+     "text": "② Long-run variance, derived :-"
+    },
+    {
+     "type": "formula",
+     "text": "1.  E[ε²ₜ₋₁] = V ,  E[Iₜ₋₁ε²ₜ₋₁] = V·E[z²1{z<0}] = V/2  (z symmetric)"
+    },
+    {
+     "type": "formula",
+     "text": "2.  V = ω + αV + (γ/2)V + βV"
+    },
+    {
+     "type": "formula",
+     "text": "3.  V = ω / (1 − α − γ/2 − β) ,  needs p = α + γ/2 + β < 1"
+    },
+    {
+     "type": "formula",
+     "text": "4.  Eₜ[σ²ₜ₊ₖ] = V + pᵏ⁻¹(σ²ₜ₊₁ − V) ,  half-life = ln 0.5 / ln p"
+    },
+    {
+     "type": "heading",
+     "text": "③ EGARCH [1] & news impact curve [3] :-"
+    },
+    {
+     "type": "formula",
+     "text": "ln σ²ₜ = ω + β ln σ²ₜ₋₁ + α(|zₜ₋₁| − E|z|) + θzₜ₋₁ ,  θ < 0"
+    },
+    {
+     "type": "arrow",
+     "text": "Logs ⇒ σ² > 0 with no sign constraints.  NIC: σ²ₜ against εₜ₋₁, all else at V."
+    },
+    {
+     "type": "heading",
+     "text": "④ In practice (α=.02, γ=.12, β=.90 ⇒ p=.98, half-life ≈ 34d) :-"
+    },
+    {
+     "type": "arrow",
+     "text": "Vol 20%: −2σ day → 24.3%, +2σ day → 20.0%. Symmetric GARCH (α=.08, β=.90): 22.3% both ways."
+    },
+    {
+     "type": "box",
+     "text": "Vol rises as prices fall ⇒ negative skew in multi-period returns, like the equity put skew."
+    },
+    {
+     "type": "refs",
+     "items": [
+      "Nelson (1991), Econometrica 59(2), 347–370.",
+      "Glosten, Jagannathan & Runkle (1993), J. Finance 48(5), 1779–1801.",
+      "Engle & Ng (1993), J. Finance 48(5), 1749–1778."
+     ]
+    }
+   ]
+  }
+ ]
+}
